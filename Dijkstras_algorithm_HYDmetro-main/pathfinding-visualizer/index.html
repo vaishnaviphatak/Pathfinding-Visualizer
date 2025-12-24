@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Pathfinding Visualizer</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <div class="logo">Pathfinding Visualizer</div>
+        <nav>
+            <div class="control-group">
+                <select id="algo-select" class="btn secondary">
+                    <option value="dijkstra">Dijkstra's Algorithm</option>
+                    <option value="bfs">Breadth-First Search</option>
+                    <option value="dfs">Depth-First Search</option>
+                </select>
+                <button id="visualize-btn" class="btn primary">Visualize!</button>
+                <button id="clear-btn" class="btn secondary">Clear Grid</button>
+                <button id="reset-btn" class="btn secondary">Reset Start/End</button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div id="grid-container">
+            <!-- Grid will be generated here -->
+        </div>
+
+        <aside class="sidebar">
+            <section class="instructions">
+                <h3>Quick Start</h3>
+                <ul>
+                    <li>🖱️ <strong>Click & Drag</strong> to draw walls</li>
+                    <li>📍 <strong>Drag Markers</strong> to move Start/End</li>
+                    <li>🚀 <strong>Visualize</strong> to see the algorithm!</li>
+                </ul>
+            </section>
+
+            <section class="legend">
+                <h3>Legend</h3>
+                <div class="legend-item">
+                    <div class="node start"></div> Start Point
+                </div>
+                <div class="legend-item">
+                    <div class="node target"></div> End Point
+                </div>
+                <div class="legend-item">
+                    <div class="node wall"></div> Wall
+                </div>
+                <div class="legend-item">
+                    <div class="node visited"></div> Visited Node
+                </div>
+                <div class="legend-item">
+                    <div class="node path"></div> Shortest Path
+                </div>
+            </section>
+
+            <section class="stats-section">
+                <h3>Stats</h3>
+                <div class="stat-item">Nodes Explored: <span id="nodes-count">0</span></div>
+                <div class="stat-item">Path Length: <span id="path-length">0</span></div>
+            </section>
+        </aside>
+    </main>
+
+    <script src="js/algorithms.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>
